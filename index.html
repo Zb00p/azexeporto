@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>azma.exe — Personal Portfolio</title>
+  <link rel="icon" type="image/jpeg" href="asset/favicon.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Mono&family=Nunito:wght@400;600;800&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="linux-book.css">
+</head>
+
+<body>
+  <!-- Browser frame -->
+  <header class="browser">
+    <div class="tb">
+      <span class="px">azma. — Personal Portfolio</span>
+
+      <span class="wc">
+        <button aria-label="Minimize">_</button>
+        <button aria-label="Maximize">□</button>
+        <button aria-label="Close">×</button>
+      </span>
+    </div>
+
+    <div class="tools">
+      <button data-go="home" aria-label="Back">◀</button>
+      <button aria-label="Forward">▶</button>
+      <button onclick="location.reload()" aria-label="Refresh">⟳</button>
+      <button data-go="home" aria-label="Home">⌂</button>
+
+      <div class="addr" id="addr">https://azma.portofolio/</div>
+      <span class="star">★ ✦</span>
+    </div>
+  </header>
+
+  <!-- Decorative banner -->
+  <div class="banner">
+    <div>
+      <b class="px">Portofolio</b>
+    </div>
+    <i class="jp">ようこそ ✦ 私の小さな世界へ</i>
+  </div>
+
+  <div class="wrap">
+    <!-- Left sidebar -->
+    <aside class="col left">
+      <section class="panel">
+        <h2 class="px">Visitor Count</h2>
+        <p class="small">You are visitor number...</p>
+        <div class="counter" id="counter">000000</div>
+      </section>
+
+      <nav class="panel" aria-label="Menu">
+        <h2 class="px">Main</h2>
+        <a href="#home" data-go="home">Home</a>
+        <a href="#about" data-go="about">About</a>
+        <a href="#school" data-go="school">In School</a>
+        <a href="#linux" data-go="linux">Linux</a>
+        <a href="#contact" data-go="about" data-scroll="contact">Contact</a>
+      </nav>
+
+      <section class="panel deco">
+        <h2 class="px">Mini Deco</h2>
+        <img
+          id="cat"
+          class="chifuyu-deco"
+          src="asset/chifuyu_pixell.png"
+          alt="Chifuyu pixel character"
+        />
+        <p class="tiny">tee-hee~ 卍 ♡</p>
+      </section>
+
+      <section class="panel player">
+        <h2 class="px">Music Player</h2>
+
+        <img
+          id="vinyl"
+          class="vinyl"
+          src="asset/vinyl.png"
+          alt="Vinyl Cry Baby lo-fi"
+        >
+
+        <div class="lcd">
+          <b id="song">No track loaded</b>
+          <span id="artist">Kijugo</span>
+        </div>
+
+        <div class="bar">
+          <input
+            id="progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Posisi lagu"
+          >
+        </div>
+        <div class="time">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="ctl">
+          <button id="prev" aria-label="Mundur 10 detik">-</button>
+          <button id="play" aria-label="Putar atau jeda musik">▶</button>
+          <button id="next" aria-label="Maju 10 detik">+</button>
+        </div>
+
+        <audio id="audio" preload="none"></audio>
+      </section>
+    </aside>
+
+    <!-- Main content -->
+    <main class="col main" id="main">
+      <div class="win profile-win">
+        <div class="tb">
+          <span class="px">Hello! ^_^</span>
+          <span class="wc">
+            <button>_</button>
+            <button>×</button>
+          </span>
+        </div>
+
+        <div class="bd home">
+          <div class="crtwrap">
+            <div class="crt">
+              <img
+                id="photo"
+                src="asset/maicam.webp"
+                alt="Foto profil Azma"
+              >
+            </div>
+            <div class="crtbase"></div>
+          </div>
+
+          <div class="hi">
+            <h1 id="name" class="px"></h1>
+            <p class="role mono" id="role"></p>
+            <p id="intro" class="lead"></p>
+
+            <div class="btns">
+              <button class="btn" data-go="about">About Me</button>
+              <button class="btn alt" data-go="school">In School</button>
+            </div>
+
+            <canvas
+              id="tuxhome"
+              width="16"
+              height="16"
+              class="tuxhome"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+
+      <section class="view open" id="home" data-view="home">
+        <div class="win small-win">
+          <div class="tb">
+            <span class="px">welcome.txt</span>
+          </div>
+          <div class="bd">
+            <p>
+              Selamat datang di rumah kecil internetku!<br></br>
+              <p>Website ini merupakan ruang pribadiku untuk berbagi cerita, menyimpan karya, dan mendokumentasikan berbagai hal yang sedang kupelajari.</p>
+              <p>Aku memiliki ketertarikan pada dunia teknologi, khususnya Linux dan jaringan komputer. Bagiku, selalu ada hal baru untuk dijelajahi, dicoba, dan dipelajari.
+              Selain itu, aku juga menikmati anime, pixel art, dan berbagai hal menarik lainnya.</p>
+              <p>Di sini kamu bisa mengenalku lebih jauh, melihat proyek yang pernah kukerjakan, serta mengikuti sedikit perjalanan belajarku</p>
+              Santai aja, silakan berkeliling dan jelajahi setiap sudutnya. Jangan lupa menyapa Tux yang sedang berjaga di bawah, ya!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="about" data-view="about">
+        <div class="win">
+          <div class="tb">
+            <span class="px">about.exe</span>
+            <span class="wc">
+              <button data-go="home">×</button>
+            </span>
+          </div>
+
+          <div class="bd grid2">
+            <div>
+              <h3 class="px">Personal Introduction</h3>
+              <p id="aboutIntro"></p>
+
+              <h3 class="px">Technology Interests</h3>
+              <p id="techInt"></p>
+            </div>
+
+            <div>
+              <h3 class="px">Hobbies &amp; Interests</h3>
+              <ul class="chips" id="hobbies"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="win">
+          <div class="tb">
+            <span class="px">Skills.sys</span>
+          </div>
+          <div class="bd">
+            <h3 class="px">Technical Skills</h3>
+            <ul class="chips" id="skills"></ul>
+
+            <h3 class="px">Other</h3>
+            <ul class="chips" id="otherSkills"></ul>
+          </div>
+        </div>
+
+        <div class="win">
+          <div class="tb">
+            <span class="px">cv.pdf</span>
+          </div>
+          <div class="bd">
+            <div class="btns">
+              <a
+                class="btn"
+                href="asset/CV%20sekolah.pdf"
+                target="_blank"
+                rel="noopener"
+              >View CV</a>
+              <a
+                class="btn alt"
+                href="asset/CV%20sekolah.pdf"
+                download="CV-Azma.pdf"
+              >Download CV</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="win">
+          <div class="tb">
+            <span class="px">certificates_gallery</span>
+          </div>
+          <div class="bd">
+            <div class="slider" id="certs"></div>
+          </div>
+        </div>
+
+        <div class="win" id="contact">
+          <div class="tb">
+            <span class="px">contact.lnk</span>
+          </div>
+          <div class="bd">
+            <ul class="icons" id="contactList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="school" data-view="school">
+        <div class="win">
+          <div class="tb">
+            <span class="px">C:/school</span>
+          </div>
+          <div class="bd">
+            <dl class="sysinfo" id="bio"></dl>
+            <div class="folders" id="folders"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="linux" data-view="linux">
+        <!-- Linux storybook: sampul di sini, bukunya terbuka di overlay #bkOv (lihat dekat modal) -->
+        <div class="win book-win">
+          <div class="tb"><span class="px">owner_journey.exe</span></div>
+          <div class="bd bk-shelf">
+            <button class="bk-cover" id="bkCover" type="button" aria-haspopup="dialog" aria-label="Buka buku my linux journey">
+              <span class="bk-cv-star" aria-hidden="true">✦ ✧ ✦</span>
+              <strong class="bk-cv-title">my linux<br>journey:D</strong>
+              <span class="bk-cv-sub">by Azma</span>
+              <span class="bk-cv-hint">▶ klik untuk membuka</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="win">
+          <div class="tb">
+            <span class="px">linux_info.sys</span>
+          </div>
+          <div class="bd">
+            <dl class="sysinfo" id="linuxInfo"></dl>
+            <canvas
+              id="tuxlinux"
+              width="16"
+              height="16"
+              class="tuxhome"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right sidebar -->
+    <aside class="col right">
+      <section class="panel">
+        <h2 class="px">System Info</h2>
+        <dl class="sysinfo mini" id="sys"></dl>
+        <p class="status mono"><i></i> sysop is probably sleeping.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="px">Quick Links</h2>
+        <a class="ql" href="#home" data-go="home">› Home</a>
+        <a class="ql" href="#about" data-go="about">› About</a>
+        <a class="ql" href="#school" data-go="school">› In School</a>
+        <a class="ql" href="#linux" data-go="linux">› Linux</a>
+      </section>
+
+      <section class="panel">
+        <h2 class="px">Social Media</h2>
+        <ul class="icons small" id="socialList"></ul>
+      </section>
+
+      <section class="panel greet">
+        <h2 class="px">Greeting</h2>
+        <b class="jp big" id="jpgreet">こんにちは</b>
+        <p class="tiny" id="jpmean"></p>
+      </section>
+
+      <section class="panel">
+        <h2 class="px">Updates</h2>
+        <p class="small" id="updates"></p>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot mono">
+    © azma.exe ✦ portofolio 2026
+  </footer>
+
+  <!-- Tux companion -->
+  <div id="tux" aria-hidden="false">
+    <div class="bubble" id="bubble"></div>
+    <div
+      class="sprite"
+      id="sprite"
+      role="button"
+      tabindex="0"
+      aria-label="Tux, klik untuk menyapa"
+    ></div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="fab-wrap">
+    <div id="fabMenu" hidden>
+      <button data-go="home">Home</button>
+      <button data-go="about">About</button>
+      <button data-go="school">In School</button>
+      <button data-go="linux">Linux</button>
+    </div>
+    <button id="fab" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+
+  <!-- Linux storybook (terbuka) -->
+  <div class="bk-ov" id="bkOv" hidden>
+    <div class="bk-open" id="bkOpen" role="dialog" aria-modal="true" aria-label="my linux journey">
+      <button class="bk-x" id="bkClose" type="button" aria-label="Tutup buku">×</button>
+      <div class="book" id="book">
+        <div class="bk-top"><span class="bk-ind" id="bkInd">01 / 06</span><span class="bk-chap" id="bkChap"></span></div>
+        <div class="bk-bar" role="progressbar" aria-label="Progres cerita" aria-valuemin="0" aria-valuemax="100"><i id="bkProg"></i></div>
+        <div class="bk-stage" id="bkStage"></div>
+        <div class="bk-ctl">
+          <button class="btn alt" id="bkPrev" aria-label="Halaman sebelumnya">◀ Prev</button>
+          <div class="bk-chs" id="bkChs" role="group" aria-label="Pilih chapter"></div>
+          <button class="btn" id="bkNext" aria-label="Halaman berikutnya">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image/document modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="win">
+      <div class="tb">
+        <span class="px" id="mTitle"></span>
+        <span class="wc">
+          <button id="mClose" aria-label="Close">×</button>
+        </span>
+      </div>
+      <div class="bd" id="mBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js?v=tux-dialogue-sequence"></script>
+  <script src="linux-book.js"></script>
+</body>
+
+</html>
