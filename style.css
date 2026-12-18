@@ -671,6 +671,18 @@ h3.px:first-child {
   scroll-snap-align: start;
 }
 
+.school-certificates {
+  width: 100%;
+  min-width: max-content;
+  scroll-snap-type: none;
+}
+
+.school-certificates button {
+  flex: 0 0 180px;
+  min-width: 180px;
+  scroll-snap-align: none;
+}
+
 .slider button.pdf-cert {
   display: grid;
   place-items: center;

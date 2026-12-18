@@ -7,7 +7,7 @@ const DATA = {
   role: "Tech & Linux Enthusiast",
   intro:
     "Halo! Aku Azma. Aku suka Linux, teknologi, anime, dan game. " +
-    "Saat ini aku sedang menjelajahi dunia teknologi, belajar hal baru, dan membuat berbagai proyek kecil. It's glad to see you!:D",
+    "Saat ini aku sedang menjelajahi dunia teknologi, belajar hal baru, dan membuat berbagai proyek kecil. Well, hello there, fellow human!:D",
   about:
     "Aku belajar di bidang TKJ (Teknik Komputer dan Jaringan) " +
     "dan senang mengulik komputer.",
@@ -29,7 +29,7 @@ const DATA = {
     "Self-Learning",
     "AI-Assisted Development"
   ],
-  linux: { Favorit_Distro: "EndeavourOS", Favorit_Desktop: "KDE Plasma", Favorit_Terminal: "Konsole", Favorit_Shell: "Bash", "Sejak kapan": "2025 baru terjun ke linux" },
+  linux: { Favorit_Distro: "EndeavourOS", Favorit_Desktop: "KDE Plasma", Favorit_Terminal: "Konsole", Favorit_Shell: "Bash", "Sejak kapan": "2025" },
   email: "azmazaliah@gmail.com",
   social: [
     {
@@ -1257,19 +1257,19 @@ FOLDER_ITEMS.forEach(([key, label, color, className]) => {
     }
 
     if (key === "certificates") {
-      const gallery = el("div", "slider school-certificates");
+      const gallery = el("div", "gal");
 
       items.forEach((item) => {
         const isPdf = item.img.toLowerCase().endsWith(".pdf");
+        const figure = el("figure");
         const preview = el("img");
-        const button = el("button");
 
         preview.src = item.preview || item.img;
         preview.alt = item.text || label;
         preview.loading = "lazy";
 
-        button.append(preview, el("span", "", item.text || label));
-        button.addEventListener("click", () => {
+        figure.append(preview, el("figcaption", "", item.text || label));
+        figure.addEventListener("click", () => {
           const largeImage = el("img", "big-img");
           largeImage.src = item.preview || item.img;
           largeImage.alt = item.text || label;
@@ -1287,7 +1287,7 @@ FOLDER_ITEMS.forEach(([key, label, color, className]) => {
           }
         });
 
-        gallery.append(button);
+        gallery.append(figure);
       });
 
       openModal(label, gallery);
@@ -1391,20 +1391,44 @@ const greeting =
 $("#jpgreet").textContent = greeting[0];
 $("#jpmean").textContent = greeting[1];
 
+
 const counter = $("#counter");
-if (!safe(() => localStorage.getItem("azmaVisits_reset_v1"))) {
-  safe(() => localStorage.setItem("azmaVisits", 0));
-  safe(() => localStorage.setItem("azmaVisits_reset_v1", "true"));
-}
-let visitCount = safe(() => +localStorage.getItem("azmaVisits")) || 0;
 
-if (!safe(() => sessionStorage.getItem("hasVisited"))) {
-  visitCount += 1;
-  safe(() => localStorage.setItem("azmaVisits", visitCount));
-  safe(() => sessionStorage.setItem("hasVisited", "true"));
+const hasVisited = safe(() => sessionStorage.getItem("hasVisited"));
+
+async function updateVisitorCounter() {
+  try {
+    const endpoint = hasVisited
+      ? "/.netlify/functions/visitor"
+      : "/.netlify/functions/visitor?increment=1";
+
+    const response = await fetch(endpoint, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Visitor counter request failed");
+    }
+
+    const data = await response.json();
+
+    if (typeof data.count !== "number") {
+      throw new Error("Invalid visitor count");
+    }
+
+    counter.textContent = String(data.count).padStart(6, "0");
+
+    if (!hasVisited) {
+      safe(() => sessionStorage.setItem("hasVisited", "true"));
+    }
+  } catch (error) {
+    console.error("Visitor counter error:", error);
+    counter.textContent = "------";
+  }
 }
 
-counter.textContent = String(visitCount).padStart(6, "0");
+updateVisitorCounter();
+
 
 /* ================================
    13. Music player
