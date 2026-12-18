@@ -2,7 +2,7 @@
 exports.handler = async (event) => {
   const token = process.env.COUNTER_API_TOKEN;
   const workspace = process.env.COUNTER_WORKSPACE;
-  const counterName = "visitors";
+  const counterName = "first-counter-6568";
 
   if (!token || !workspace) {
     return {
